@@ -18,7 +18,7 @@ gradient-boosted tree baselines (XGBoost, CatBoost) with Shapley values under tw
 | `results/` | the analysed results reported in the paper: metric tables (CSV), statistical summaries, figures |
 
 The raw coalition values of every run (the input to all analysis scripts) are archived on Zenodo:
-**https://doi.org/10.5281/zenodo.[reserved]**. With them, every number and figure in the paper can be
+**https://doi.org/10.5281/zenodo.23414969**. With them, every number and figure in the paper can be
 recomputed on a CPU without running any model.
 
 ## Experiments and scripts
