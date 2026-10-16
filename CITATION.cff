@@ -4,6 +4,8 @@ title: "Impute or Recontextualize? Shapley Explanations of Tabular Foundation Mo
 authors:
   - family-names: "Çelik"
     given-names: "Esat Fazlullah"
+    affiliation: "Department of Computer Engineering, Manisa Celal Bayar University"
+    orcid: "https://orcid.org/0000-0002-1908-1600"
 license: MIT
 repository-code: "https://github.com/Fisioo45/xai-tfm-shapley"
 doi: "10.5281/zenodo.23414969"

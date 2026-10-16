@@ -26,7 +26,7 @@ recomputed on a CPU without running any model.
 | Paper | Experiment | Run (GPU) | Analysis (CPU) | Figures |
 | --- | --- | --- | --- | --- |
 | Sections 5.1-5.3 | E1/E2: synthetic grid, 120 conditions | `run_e1e2.py` | `analyze_e1e2.py`, `stats_e1e2.py` | `figures_e1e2.py` |
-| Section 5.3 | Oracle comparison (linear family) | none | `oracle_check.py` | none |
+| Sections 3.4, 5.3 | Proposition 1 and oracle comparison (linear family) | none | `proposition_check.py`, `oracle_check.py` | none |
 | Sections 5.4-5.5 | E3: stability, E5: context ensembling | `run_e3.py` | `analyze_e3.py` | `figures_e3.py` |
 | Section 5.6 | E4: 12 OpenML datasets | `run_e4.py` | `analyze_e4.py` | `figures_e4.py` |
 
@@ -52,7 +52,7 @@ command; finished files are skipped.
 `experiments/results/`, then:
 
     python analyze_e1e2.py && python stats_e1e2.py && python figures_e1e2.py
-    python oracle_check.py
+    python oracle_check.py && python proposition_check.py
     python analyze_e3.py && python figures_e3.py
     python analyze_e4.py && python figures_e4.py
 
