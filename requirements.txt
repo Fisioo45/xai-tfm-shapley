@@ -1,0 +1,14 @@
+# Install a CUDA build of PyTorch first (https://pytorch.org), then:
+#   pip install -r requirements.txt
+# Versions used for the paper (RTX 4060 8 GB, torch 2.6.0+cu124). Every run also writes the exact
+# package versions to run_config.json in its output folder.
+tabpfn==9.1.0
+tabicl==2.2.0
+xgboost==3.2.0
+catboost==1.2.10
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+openml
