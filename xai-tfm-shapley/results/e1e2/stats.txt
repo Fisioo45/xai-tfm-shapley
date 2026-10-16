@@ -1,0 +1,47 @@
+E2a  Proxy credit: remove-and-recontextualize minus imputation (paired by condition)
+    model  rho  n mean_diff      p r_rb p_holm
+tabicl_v2 0.00 30     0.014  <1e-4 1.00  <1e-4
+tabicl_v2 0.50 30     0.111  <1e-4 1.00  <1e-4
+tabicl_v2 0.80 30     0.220  <1e-4 1.00  <1e-4
+tabicl_v2 0.95 30     0.252  <1e-4 1.00  <1e-4
+tabpfn_v2 0.00 30     0.006 0.0002 0.75 0.0003
+tabpfn_v2 0.50 30     0.117  <1e-4 1.00  <1e-4
+tabpfn_v2 0.80 30     0.262  <1e-4 1.00  <1e-4
+tabpfn_v2 0.95 30     0.340  <1e-4 1.00  <1e-4
+tabpfn_35 0.00 30     0.005 0.0003 0.72 0.0003
+tabpfn_35 0.50 30     0.113  <1e-4 1.00  <1e-4
+tabpfn_35 0.80 30     0.245  <1e-4 1.00  <1e-4
+tabpfn_35 0.95 30     0.290  <1e-4 1.00  <1e-4
+
+E2b  Spread of proxy credit across the 3 TFMs (SD per condition), rho > 0
+  median SD imputation 0.0233 | recontextualize 0.0037 | Wilcoxon p <1e-4, r_rb -0.96, n 90
+
+E2c  Proxy credit vs rho (Spearman over all conditions)
+  imputation       tabicl_v2  rho_s 0.83  p <1e-4
+  imputation       tabpfn_v2  rho_s 0.60  p <1e-4
+  imputation       tabpfn_35  rho_s 0.77  p <1e-4
+  imputation       xgboost    rho_s 0.48  p <1e-4
+  imputation       catboost   rho_s 0.62  p <1e-4
+  recontextualize  tabicl_v2  rho_s 0.96  p <1e-4
+  recontextualize  tabpfn_v2  rho_s 0.96  p <1e-4
+  recontextualize  tabpfn_35  rho_s 0.96  p <1e-4
+  recontextualize  xgboost    rho_s 0.84  p <1e-4
+
+E1a  Noise attribution, imputation, 5 models: Friedman test
+  chi2 374.4, p <1e-4, n 120; mean ranks (1 = least noise): tabicl_v2 1.86, tabpfn_v2 1.86, tabpfn_35 2.28, xgboost 4.20, catboost 4.80
+                 pair median_diff     p  r_rb   n p_holm
+ tabicl_v2 vs xgboost      -0.043 <1e-4 -1.00 120  <1e-4
+tabicl_v2 vs catboost      -0.075 <1e-4 -1.00 120  <1e-4
+ tabpfn_v2 vs xgboost      -0.039 <1e-4 -1.00 120  <1e-4
+tabpfn_v2 vs catboost      -0.076 <1e-4 -1.00 120  <1e-4
+ tabpfn_35 vs xgboost      -0.038 <1e-4 -1.00 120  <1e-4
+tabpfn_35 vs catboost      -0.069 <1e-4 -1.00 120  <1e-4
+
+E1b  Noise attribution: TFM recontextualization vs XGBoost retraining
+                            pair median_tfm median_xgb     p  r_rb   n p_holm
+tabicl_v2 RaR vs xgboost retrain      0.027      0.138 <1e-4 -1.00 120  <1e-4
+tabpfn_v2 RaR vs xgboost retrain      0.026      0.138 <1e-4 -1.00 120  <1e-4
+tabpfn_35 RaR vs xgboost retrain      0.024      0.138 <1e-4 -1.00 120  <1e-4
+
+E1c  Test R2 (one value per condition and model)
+  Friedman chi2 397.4, p <1e-4; mean R2: tabicl_v2 0.697, tabpfn_v2 0.703, tabpfn_35 0.711, xgboost 0.669, catboost 0.654
