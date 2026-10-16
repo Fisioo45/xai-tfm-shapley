@@ -1,9 +1,0 @@
-cff-version: 1.2.0
-message: "If you use this code, please cite the paper."
-title: "Impute or Recontextualize? Shapley Explanations of Tabular Foundation Models Answer Different Questions"
-authors:
-  - family-names: "[Surname]"
-    given-names: "Esat"
-license: MIT
-repository-code: "https://github.com/[user]/xai-tfm-shapley"
-doi: "10.5281/zenodo.[reserved]"
