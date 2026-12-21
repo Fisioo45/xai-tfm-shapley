@@ -1,0 +1,226 @@
+== Synthetic: 36 conditions, error against the exact conditional Shapley values ==
+
+-- rel_error (rho > 0; mean over conditions) --
+method     Gaussian   RaR  TreeSHAP-path  conditional oracle  empirical  imputation  surrogate
+model                                                                                         
+catboost      0.404   NaN          0.653                 NaN      0.820       0.825      0.831
+oracle          NaN   NaN            NaN               0.000        NaN         NaN        NaN
+tabicl_v2     0.311 0.305            NaN                 NaN      0.790       0.905      0.809
+tabpfn_35     0.287 0.264            NaN                 NaN      0.802       0.932      0.810
+tabpfn_v2     0.285 0.287            NaN                 NaN      0.789       0.970      0.802
+xgboost       0.407 0.849          0.763                 NaN      0.831       0.900      0.832
+
+-- vf_rmse (rho > 0; mean over conditions) --
+method     Gaussian   RaR  empirical  imputation  surrogate
+model                                                      
+catboost      0.191   NaN      0.433       0.314      0.284
+tabicl_v2     0.170 0.106      0.427       0.305      0.277
+tabpfn_35     0.167 0.089      0.431       0.310      0.276
+tabpfn_v2     0.165 0.100      0.428       0.316      0.275
+xgboost       0.191 0.286      0.433       0.321      0.284
+
+-- risk (rho > 0; mean over conditions) --
+method     Gaussian   RaR  empirical  imputation  surrogate
+model                                                      
+catboost      0.562   NaN      0.714       0.627      0.610
+tabicl_v2     0.555 0.540      0.711       0.622      0.606
+tabpfn_35     0.556 0.537      0.716       0.628      0.606
+tabpfn_v2     0.555 0.540      0.713       0.632      0.605
+xgboost       0.563 0.616      0.716       0.633      0.609
+
+-- corr (rho > 0; mean over conditions) --
+method     Gaussian   RaR  TreeSHAP-path  conditional oracle  empirical  imputation  surrogate
+model                                                                                         
+catboost      0.976   NaN          0.933                 NaN      0.907       0.901      0.893
+oracle          NaN   NaN            NaN               1.000        NaN         NaN        NaN
+tabicl_v2     0.985 0.985            NaN                 NaN      0.917       0.890      0.898
+tabpfn_35     0.986 0.988            NaN                 NaN      0.915       0.885      0.898
+tabpfn_v2     0.988 0.987            NaN                 NaN      0.917       0.876      0.899
+xgboost       0.975 0.901          0.910                 NaN      0.905       0.885      0.893
+
+-- rel_error by family (rho > 0) --
+method                 Gaussian   RaR  TreeSHAP-path  conditional oracle  empirical  imputation  surrogate
+family      model                                                                                         
+additive    catboost      0.344   NaN          0.520                 NaN      0.675       0.645      0.644
+            oracle          NaN   NaN            NaN               0.000        NaN         NaN        NaN
+            tabicl_v2     0.268 0.304            NaN                 NaN      0.660       0.652      0.638
+            tabpfn_35     0.214 0.237            NaN                 NaN      0.648       0.675      0.629
+            tabpfn_v2     0.243 0.280            NaN                 NaN      0.656       0.693      0.628
+            xgboost       0.301 0.601          0.574                 NaN      0.673       0.678      0.647
+interaction catboost      0.556   NaN          0.708                 NaN      1.151       0.968      1.220
+            oracle          NaN   NaN            NaN               0.000        NaN         NaN        NaN
+            tabicl_v2     0.461 0.459            NaN                 NaN      1.110       1.091      1.199
+            tabpfn_35     0.448 0.410            NaN                 NaN      1.154       1.153      1.205
+            tabpfn_v2     0.409 0.437            NaN                 NaN      1.104       1.145      1.194
+            xgboost       0.612 1.377          0.802                 NaN      1.174       1.036      1.228
+linear      catboost      0.311   NaN          0.732                 NaN      0.634       0.863      0.628
+            oracle          NaN   NaN            NaN               0.000        NaN         NaN        NaN
+            tabicl_v2     0.203 0.153            NaN                 NaN      0.601       0.972      0.590
+            tabpfn_35     0.200 0.144            NaN                 NaN      0.603       0.969      0.595
+            tabpfn_v2     0.203 0.144            NaN                 NaN      0.607       1.072      0.584
+            xgboost       0.308 0.570          0.912                 NaN      0.647       0.985      0.623
+
+-- rel_error by rho (TFMs, mean over the three models) --
+rho         0.000  0.500  0.800  0.950
+method                                
+Gaussian    0.321  0.281  0.293  0.309
+RaR         0.275  0.285  0.292  0.280
+empirical   0.920  0.838  0.761  0.782
+imputation  0.517  0.710  0.950  1.147
+surrogate   0.938  0.817  0.795  0.809
+
+-- proxy credit and noise mass (rho > 0), with the conditional oracle --
+                              noise_mass  proxy_credit
+model     method                                      
+catboost  Gaussian                 0.074         0.317
+          TreeSHAP-path            0.047         0.124
+          empirical                0.153         0.307
+          imputation               0.048         0.117
+          surrogate                0.153         0.337
+oracle    conditional oracle       0.000         0.301
+tabicl_v2 Gaussian                 0.059         0.308
+          RaR                      0.025         0.297
+          empirical                0.145         0.291
+          imputation               0.012         0.078
+          surrogate                0.148         0.337
+tabpfn_35 Gaussian                 0.060         0.305
+          RaR                      0.021         0.297
+          empirical                0.146         0.287
+          imputation               0.012         0.050
+          surrogate                0.150         0.334
+tabpfn_v2 Gaussian                 0.059         0.305
+          RaR                      0.021         0.293
+          empirical                0.145         0.287
+          imputation               0.009         0.023
+          surrogate                0.148         0.333
+xgboost   Gaussian                 0.074         0.311
+          RaR                      0.161         0.331
+          TreeSHAP-path            0.047         0.080
+          empirical                0.152         0.300
+          imputation               0.047         0.079
+          surrogate                0.152         0.335
+
+-- Imputation against its own (interventional) oracle, for reference (all rho) --
+model
+catboost    0.454
+tabicl_v2   0.278
+tabpfn_35   0.198
+tabpfn_v2   0.174
+xgboost     0.421
+
+-- Paired tests (rho > 0): is RaR closer to the conditional oracle than each baseline of the same model? --
+  tabicl_v2  rel_error RaR < Gaussian  in 44% of 27 conditions, p 6.4e-01
+  tabicl_v2  vf_rmse   RaR < Gaussian  in 100% of 27 conditions, p 1.5e-08
+  tabicl_v2  rel_error RaR < empirical in 100% of 27 conditions, p 1.5e-08
+  tabicl_v2  vf_rmse   RaR < empirical in 100% of 27 conditions, p 1.5e-08
+  tabicl_v2  rel_error RaR < surrogate in 100% of 27 conditions, p 1.5e-08
+  tabicl_v2  vf_rmse   RaR < surrogate in 100% of 27 conditions, p 1.5e-08
+  tabpfn_v2  rel_error RaR < Gaussian  in 52% of 27 conditions, p 9.7e-01
+  tabpfn_v2  vf_rmse   RaR < Gaussian  in 100% of 27 conditions, p 1.5e-08
+  tabpfn_v2  rel_error RaR < empirical in 100% of 27 conditions, p 1.5e-08
+  tabpfn_v2  vf_rmse   RaR < empirical in 100% of 27 conditions, p 1.5e-08
+  tabpfn_v2  rel_error RaR < surrogate in 100% of 27 conditions, p 1.5e-08
+  tabpfn_v2  vf_rmse   RaR < surrogate in 100% of 27 conditions, p 1.5e-08
+  tabpfn_35  rel_error RaR < Gaussian  in 70% of 27 conditions, p 2.5e-02
+  tabpfn_35  vf_rmse   RaR < Gaussian  in 100% of 27 conditions, p 1.5e-08
+  tabpfn_35  rel_error RaR < empirical in 100% of 27 conditions, p 1.5e-08
+  tabpfn_35  vf_rmse   RaR < empirical in 100% of 27 conditions, p 1.5e-08
+  tabpfn_35  rel_error RaR < surrogate in 100% of 27 conditions, p 1.5e-08
+  tabpfn_35  vf_rmse   RaR < surrogate in 100% of 27 conditions, p 1.5e-08
+  xgboost    rel_error RaR < Gaussian  in 0% of 27 conditions, p 1.5e-08
+  xgboost    vf_rmse   RaR < Gaussian  in 0% of 27 conditions, p 1.5e-08
+  xgboost    rel_error RaR < empirical in 67% of 27 conditions, p 6.8e-01
+  xgboost    vf_rmse   RaR < empirical in 100% of 27 conditions, p 1.5e-08
+  xgboost    rel_error RaR < surrogate in 63% of 27 conditions, p 8.2e-01
+  xgboost    vf_rmse   RaR < surrogate in 67% of 27 conditions, p 9.9e-01
+
+-- Does risk on observed y rank methods like the oracle error does? (Spearman per condition, TFMs) --
+  median 1.00, mean 0.95 over 108 condition-model pairs
+
+== Real data: 36 conditions, 12 datasets (dataset means) ==
+
+-- shadow_mass --
+method     Gaussian   RaR  TreeSHAP-path  empirical  imputation  surrogate
+model                                                                     
+catboost      0.084   NaN          0.058      0.109       0.055      0.112
+tabicl_v2     0.066 0.030            NaN      0.083       0.015      0.102
+tabpfn_35     0.067 0.028            NaN      0.086       0.017      0.105
+tabpfn_v2     0.075 0.031            NaN      0.079       0.016      0.092
+xgboost       0.080 0.116          0.056      0.098       0.050      0.103
+
+-- risk --
+method     Gaussian   RaR  empirical  imputation  surrogate
+model                                                      
+catboost      0.421   NaN      0.381       0.454      0.343
+tabicl_v2     0.859 0.312      0.562       0.720      0.339
+tabpfn_35    14.046 0.305      0.941       1.244      0.343
+tabpfn_v2    14.161 0.317      0.502       0.657      0.338
+xgboost       0.728 0.345      0.418       0.535      0.340
+
+-- tau_vs_rar --
+method     Gaussian  TreeSHAP-path  empirical  imputation  surrogate
+model                                                               
+tabicl_v2     0.716            NaN      0.821       0.709      0.802
+tabpfn_35     0.673            NaN      0.829       0.714      0.794
+tabpfn_v2     0.612            NaN      0.813       0.662      0.822
+xgboost       0.679          0.603      0.796       0.594      0.809
+
+-- inst_corr_vs_rar --
+method     Gaussian  TreeSHAP-path  empirical  imputation  surrogate
+model                                                               
+tabicl_v2     0.774            NaN      0.847       0.713      0.811
+tabpfn_35     0.738            NaN      0.828       0.709      0.789
+tabpfn_v2     0.723            NaN      0.849       0.687      0.843
+xgboost       0.717          0.662      0.847       0.623      0.868
+
+-- risk by dataset (TFMs, mean over models) --
+method             Gaussian   RaR  empirical  imputation  surrogate
+dataset                                                            
+abalone               0.518 0.485      0.542       0.863      0.502
+airfoil               6.629 0.546      0.664       0.698      0.621
+blood_transfusion     0.151 0.151      0.152       0.153      0.151
+breast_w              0.048 0.038      0.045       0.099      0.041
+concrete              0.610 0.429      0.580       0.655      0.524
+diabetes              0.206 0.203      0.211       0.207      0.208
+energy_efficiency     0.202 0.129      0.166       0.378      0.138
+ilpd                  0.197 0.188      0.192       0.202      0.198
+phoneme               0.149 0.131      0.141       0.153      0.143
+space_ga            106.500 0.425      4.265       5.965      0.489
+white_wine            1.003 0.968      1.010       1.031      1.014
+wilt                  0.048 0.041      0.054       0.079      0.050
+
+-- Paired tests over datasets: RaR vs each baseline of the same model --
+  tabicl_v2  risk        RaR < Gaussian  in 100% of 12 datasets, p 4.9e-04
+  tabicl_v2  shadow_mass RaR < Gaussian  in 92% of 12 datasets, p 1.5e-03
+  tabicl_v2  risk        RaR < empirical in 100% of 12 datasets, p 4.9e-04
+  tabicl_v2  shadow_mass RaR < empirical in 100% of 12 datasets, p 4.9e-04
+  tabicl_v2  risk        RaR < surrogate in 100% of 12 datasets, p 4.9e-04
+  tabicl_v2  shadow_mass RaR < surrogate in 100% of 12 datasets, p 4.9e-04
+  tabpfn_v2  risk        RaR < Gaussian  in 100% of 12 datasets, p 4.9e-04
+  tabpfn_v2  shadow_mass RaR < Gaussian  in 92% of 12 datasets, p 9.8e-04
+  tabpfn_v2  risk        RaR < empirical in 100% of 12 datasets, p 4.9e-04
+  tabpfn_v2  shadow_mass RaR < empirical in 100% of 12 datasets, p 4.9e-04
+  tabpfn_v2  risk        RaR < surrogate in 92% of 12 datasets, p 1.5e-03
+  tabpfn_v2  shadow_mass RaR < surrogate in 100% of 12 datasets, p 4.9e-04
+  tabpfn_35  risk        RaR < Gaussian  in 100% of 12 datasets, p 4.9e-04
+  tabpfn_35  shadow_mass RaR < Gaussian  in 92% of 12 datasets, p 9.8e-04
+  tabpfn_35  risk        RaR < empirical in 100% of 12 datasets, p 4.9e-04
+  tabpfn_35  shadow_mass RaR < empirical in 100% of 12 datasets, p 4.9e-04
+  tabpfn_35  risk        RaR < surrogate in 92% of 12 datasets, p 9.8e-04
+  tabpfn_35  shadow_mass RaR < surrogate in 100% of 12 datasets, p 4.9e-04
+  xgboost    risk        RaR < Gaussian  in 92% of 12 datasets, p 3.4e-03
+  xgboost    shadow_mass RaR < Gaussian  in 8% of 12 datasets, p 2.4e-03
+  xgboost    risk        RaR < empirical in 75% of 12 datasets, p 4.2e-02
+  xgboost    shadow_mass RaR < empirical in 33% of 12 datasets, p 1.1e-01
+  xgboost    risk        RaR < surrogate in 58% of 12 datasets, p 6.2e-01
+  xgboost    shadow_mass RaR < surrogate in 33% of 12 datasets, p 9.2e-02
+
+== Run time per explanation of 50 instances (median seconds) ==
+part         real                                                                                  syn                                           
+item      emp_sec gauss_sec imp_deletion_sec imp_sec rar_deletion_sec rar_sec sur_sec tree_sec emp_sec gauss_sec imp_sec rar_sec sur_sec tree_sec
+model                                                                                                                                            
+catboost    0.851     0.497            0.000     NaN              NaN     NaN   1.991    0.095   0.972     0.509   1.592     NaN   2.439    0.088
+tabicl_v2  61.232    61.408            0.909  60.913            2.059 140.963   2.184      NaN  99.587    99.291  65.289 160.313   2.481      NaN
+tabpfn_35 264.457   264.532            3.892 286.699            2.534 190.119   1.989      NaN 341.376   340.621 356.250 228.628   2.481      NaN
+tabpfn_v2 296.255   296.040            3.955 296.298            1.559 113.048   1.882      NaN 396.352   395.591 395.889 120.230   2.496      NaN
+xgboost     0.756     0.302            0.000     NaN            0.101   8.799   2.024    0.005   0.916     0.373   1.148  22.296   2.448    0.005

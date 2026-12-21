@@ -20,7 +20,7 @@ import pandas as pd  # noqa: E402
 from figures_e1e2 import GRID, INK, INK2, ORDER, STYLE  # noqa: E402
 
 SOURCES = [("context", "Training context\n(20 subsamples)"), ("model_seed", "Model seed"),
-           ("background", "Imputation background\n(20 rows)"), ("explainer", "Coalition sampling\n(256 of 1,023)")]
+           ("background", "Imputation background\n(20 rows)"), ("explainer", "Coalition sampling\n(256 of 1,022)")]
 METRIC_LABEL = "Per-instance top-4 agreement (Jaccard; 1 = identical)"
 
 

@@ -1,7 +1,7 @@
 # Impute or recontextualize? Shapley explanations of tabular foundation models
 
 Code and results for the paper *"Impute or Recontextualize? Shapley Explanations of Tabular Foundation
-Models Answer Different Questions"* ([citation to be added]).
+Models Answer Different Questions"*.
 
 The study explains three tabular foundation models (TabPFN v2, TabPFN-3.5, TabICLv2) and two
 gradient-boosted tree baselines (XGBoost, CatBoost) with Shapley values under two removal paradigms:
@@ -29,9 +29,11 @@ recomputed on a CPU without running any model.
 | Sections 3.4, 5.3 | Proposition 1 and oracle comparison (linear family) | none | `proposition_check.py`, `oracle_check.py` | none |
 | Sections 5.4-5.5 | E3: stability, E5: context ensembling | `run_e3.py` | `analyze_e3.py` | `figures_e3.py` |
 | Section 5.6 | E4: 12 OpenML datasets | `run_e4.py` | `analyze_e4.py` | `figures_e4.py` |
+| Section 5.7 | E6: RaR vs existing conditional Shapley estimators (synthetic + real) | `run_e6.py` | `analyze_e6.py` | none |
 
 Shared modules: `common.py` (synthetic data, models, value functions, chunked prediction) and
-`shapley_estimators.py` (exact Shapley values, KernelSHAP, permutation sampling).
+`shapley_estimators.py` (exact Shapley values, KernelSHAP, permutation sampling), and
+`conditional_baselines.py` (Gaussian and empirical conditional sampling, masked surrogate, path-dependent TreeSHAP).
 
 ## Installation
 
@@ -55,6 +57,7 @@ command; finished files are skipped.
     python oracle_check.py && python proposition_check.py
     python analyze_e3.py && python figures_e3.py
     python analyze_e4.py && python figures_e4.py
+    python analyze_e6.py
 
 Outputs are written to `experiments/analysis/` and should match `results/`.
 
@@ -63,6 +66,8 @@ Outputs are written to `experiments/analysis/` and should match `results/`.
     python run_e1e2.py      # 120 conditions, about 50-60 GPU-hours on an RTX 4060
     python run_e3.py        # 68 units, about 24 GPU-hours
     python run_e4.py        # 36 conditions, about 14 GPU-hours; datasets download from OpenML
+    python run_e6.py --part syn    # 36 synthetic conditions; needs no earlier run, analysis needs E1/E2
+    python run_e6.py --part real   # 36 real-data conditions; analysis needs E4
 
 `--max-hours N` stops a run cleanly after N hours. Every run writes `run_config.json` with all settings
 and package versions, and `run_log.txt` with progress.

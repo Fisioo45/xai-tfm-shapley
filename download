@@ -1,6 +1,0 @@
-__pycache__/
-*.pyc
-# outputs written when the scripts are run (from inside experiments/)
-experiments/results/
-experiments/analysis/
-.env
